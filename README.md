@@ -2,6 +2,10 @@
 
 PathBridge helps students discover scholarships, internships, competitions and programs, understand them in plain language, and track their next steps without creating an account.
 
+## Privacy
+
+Data stays on the device; students can choose to share anonymous progress totals with their placement cell or NGO mentor via the share sheet or email. A placement/NGO dashboard is future scope.
+
 ## Run locally
 
 ```powershell
