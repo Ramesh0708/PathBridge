@@ -1,4 +1,4 @@
-export type EducationLevel = 'Class 10' | 'Class 12' | 'UG Year 1' | 'UG Year 2' | 'UG Year 3' | 'UG Year 4' | 'PG'
+export type EducationLevel = 'Class 9' | 'Class 10' | 'Class 11' | 'Class 12' | 'UG Year 1' | 'UG Year 2' | 'UG Year 3' | 'UG Year 4' | 'PG'
 export type Category = 'General' | 'OBC' | 'SC' | 'ST' | 'EWS' | 'Prefer not to say'
 export type Gender = 'Female' | 'Male' | 'Other' | 'Prefer not to say'
 export type Interest = 'Engineering' | 'Medical' | 'Arts' | 'Commerce' | 'Coding' | 'Research' | 'Sports'

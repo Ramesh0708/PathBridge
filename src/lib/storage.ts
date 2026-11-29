@@ -13,7 +13,12 @@ export function getProfile(): StudentProfile {
   } catch { return emptyProfile }
 }
 
-export function saveProfile(profile: StudentProfile) { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)) }
+export function saveProfile(profile: StudentProfile) {
+  if (!profile.consented) { localStorage.removeItem(PROFILE_KEY); return }
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+}
+
+export function clearStoredProfile() { localStorage.removeItem(PROFILE_KEY) }
 
 export function getApplications(): SavedApplication[] {
   try { return JSON.parse(localStorage.getItem(APPLICATIONS_KEY) ?? '[]') } catch { return [] }

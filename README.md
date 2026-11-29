@@ -17,4 +17,6 @@ The 15 entries deliberately leave deadlines and income limits as `null` unless a
 
 ## Deploy
 
-Netlify reads `netlify.toml`. Set `GEMINI_API_KEY` in Netlify environment variables, then deploy from the linked GitHub repository.
+Netlify reads `netlify.toml`. Set `GEMINI_API_KEY` in Netlify environment variables, deploy, and use `netlify dev` locally to test the live AI explainer. The key is server-side only; the app uses its stored fallback summary if Gemini is unavailable.
+
+The app uses stable scheme pages where they are available. Where an official deep link is uncertain, it keeps the relevant official portal and labels fields as “Check official site”.

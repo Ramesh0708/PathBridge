@@ -2,7 +2,7 @@ type Language = 'en' | 'hi' | 'mr'
 
 export default async (request: Request) => {
   if (request.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405 })
-  const apiKey = Netlify.env.get('GEMINI_API_KEY')
+  const apiKey = Netlify.env.get('GEMINI_API_KEY') ?? process.env.GEMINI_API_KEY
   if (!apiKey) return Response.json({ error: 'Explanation service is not configured' }, { status: 503 })
   try {
     const { opportunity, language } = await request.json() as { opportunity?: { title?: string; provider?: string; benefits?: string; documents?: string[]; officialUrl?: string }; language?: Language }

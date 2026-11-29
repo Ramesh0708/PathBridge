@@ -27,6 +27,8 @@ export function findMatches(profile: StudentProfile, opportunities: Opportunity[
     else if (rule.categories.includes(profile.category)) qualifies.push(`Your ${profile.category} category is listed`)
     else nextSteps.push('Review the category requirement on the official page')
 
+    if (opportunity.id === 'pm-yasasvi') nextSteps.push('If you are EBC or DNT, check the official scheme page; this profile uses a simplified category list')
+
     if (rule.gender === 'ALL') qualifies.push('Open regardless of gender')
     else if (!profile.gender || profile.gender === 'Prefer not to say') nextSteps.push('Add your gender only if you want to check this requirement')
     else if (rule.gender === profile.gender) qualifies.push(`Open to ${profile.gender} applicants`)
@@ -42,7 +44,12 @@ export function findMatches(profile: StudentProfile, opportunities: Opportunity[
     else nextSteps.push(`Explore it if ${rule.interests.join(', ')} interests you`)
 
     return { opportunity, qualifies: [...new Set(qualifies)], nextSteps: [...new Set(nextSteps)] }
-  }).sort((a, b) => dateValue(a.opportunity.deadline) - dateValue(b.opportunity.deadline))
+  }).sort((a, b) => {
+    const deadlineDifference = dateValue(a.opportunity.deadline) - dateValue(b.opportunity.deadline)
+    if (deadlineDifference !== 0) return deadlineDifference
+    if (a.nextSteps.length !== b.nextSteps.length) return a.nextSteps.length - b.nextSteps.length
+    return b.qualifies.length - a.qualifies.length
+  })
 }
 
 export function deadlineLabel(deadline: string | null) {
