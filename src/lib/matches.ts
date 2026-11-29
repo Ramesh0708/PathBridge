@@ -53,9 +53,12 @@ export function findMatches(profile: StudentProfile, opportunities: Opportunity[
 }
 
 export function deadlineLabel(deadline: string | null) {
-  if (!deadline) return 'Deadline: check official site'
+  if (!deadline) return 'No date provided'
+  const parsed = new Date(deadline)
+  if (Number.isNaN(parsed.getTime())) return 'No date provided'
+  const calendarDate = parsed.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
   const days = Math.ceil((new Date(deadline).getTime() - Date.now()) / 86400000)
-  if (days < 0) return 'Deadline has passed—check for the next cycle'
-  if (days === 0) return 'Deadline: today'
-  return `${days} days left`
+  if (days < 0) return `Deadline: ${calendarDate} (passed)`
+  if (days === 0) return `Deadline: ${calendarDate} (today)`
+  return `Deadline: ${calendarDate} (${days} days left)`
 }
