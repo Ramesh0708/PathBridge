@@ -7,7 +7,6 @@ const copy: Record<Language, {
   lead: string
   checkPrice: string
   rating: string
-  disclosure: string
 }> = {
   en: {
     kicker: 'Campus kit',
@@ -15,7 +14,6 @@ const copy: Record<Language, {
     lead: 'Four practical picks for study, commute, online classes and aptitude prep. Prices change often, so check the live listing on Amazon.in.',
     checkPrice: 'Check price on Amazon',
     rating: 'Amazon rating',
-    disclosure: 'As an Amazon Associate I earn from qualifying purchases.',
   },
   hi: {
     kicker: 'कैंपस किट',
@@ -23,7 +21,6 @@ const copy: Record<Language, {
     lead: 'पढ़ाई, आवागमन, ऑनलाइन कक्षा और एप्टीट्यूड तैयारी के लिए चार उपयोगी विकल्प। कीमतें बदलती रहती हैं, इसलिए Amazon.in पर लाइव सूची देखें।',
     checkPrice: 'Amazon पर कीमत देखें',
     rating: 'Amazon रेटिंग',
-    disclosure: 'As an Amazon Associate I earn from qualifying purchases.',
   },
   mr: {
     kicker: 'कॅम्पस किट',
@@ -31,7 +28,6 @@ const copy: Record<Language, {
     lead: 'अभ्यास, प्रवास, ऑनलाइन वर्ग आणि अ‍ॅप्टिट्यूड तयारीसाठी चार उपयुक्त पर्याय. किंमती बदलतात, म्हणून Amazon.in वरील थेट यादी तपासा.',
     checkPrice: 'Amazon वर किंमत तपासा',
     rating: 'Amazon रेटिंग',
-    disclosure: 'As an Amazon Associate I earn from qualifying purchases.',
   },
 }
 
@@ -65,7 +61,6 @@ export function StudentEssentials({ language }: { language: Language }) {
           </article>
         ))}
       </div>
-      <p className="affiliate-disclosure">{t.disclosure}</p>
     </section>
   )
 }
